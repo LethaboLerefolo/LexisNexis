@@ -1,0 +1,63 @@
+<div class="page-shell">
+  <header class="top-bar">
+    <div class="top-bar__inner">
+      <div class="brand">
+        <div class="brand__icon">CM</div>
+        <div>
+          <h1>Content Metadata Manager</h1>
+          <p class="subtitle">Manage publishable legal content items</p>
+        </div>
+      </div>
+      <div class="top-bar__meta">
+        <span class="item-count-pill">{{ items.length }} item{{ items.length === 1 ? '' : 's' }} shown</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="alerts" *ngIf="errorMessage || successMessage">
+      <div class="alert alert-error" *ngIf="errorMessage">
+        <span class="alert-icon">⚠</span>
+        <span>{{ errorMessage }}</span>
+      </div>
+      <div class="alert alert-success" *ngIf="successMessage">
+        <span class="alert-icon">✓</span>
+        <span>{{ successMessage }}</span>
+      </div>
+    </section>
+
+    <section class="card" id="content-item-form-anchor">
+      <app-content-item-form
+        [editingItem]="editingItem"
+        [submitting]="submitting"
+        (createSubmit)="onCreate($event)"
+        (updateSubmit)="onUpdate($event)"
+        (cancelEdit)="onCancelEdit()"
+      ></app-content-item-form>
+    </section>
+
+    <section class="card list-card">
+      <div class="list-card__header">
+        <h2>Content Items</h2>
+        <app-filter-bar
+          [language]="filter.language ?? ''"
+          [status]="filter.status ?? ''"
+          (filterChange)="onFilterChange($event)"
+        ></app-filter-bar>
+      </div>
+
+      <div class="loading-indicator" *ngIf="loading">
+        <span class="spinner"></span>
+        Loading content items…
+      </div>
+
+      <app-content-item-table
+        *ngIf="!loading"
+        [items]="items"
+        [loading]="loading"
+        (edit)="onEditRequested($event)"
+        (delete)="onDelete($event)"
+      ></app-content-item-table>
+    </section>
+  </main>
+</div>

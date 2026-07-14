@@ -1,0 +1,36 @@
+<div class="table-wrapper">
+  <table *ngIf="items.length > 0; else emptyState">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>External ID</th>
+        <th>Language</th>
+        <th>Status</th>
+        <th>Tags</th>
+        <th>Published At</th>
+        <th class="actions-col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items; trackBy: trackById">
+        <td class="title-cell">{{ item.title }}</td>
+        <td>{{ item.externalId }}</td>
+        <td><span class="badge badge-lang">{{ item.language | uppercase }}</span></td>
+        <td><span class="badge" [ngClass]="'badge-status-' + item.status">{{ item.status }}</span></td>
+        <td>
+          <span class="tag" *ngFor="let tag of item.tags">{{ tag }}</span>
+          <span *ngIf="item.tags.length === 0" class="muted">—</span>
+        </td>
+        <td>{{ item.publishedAt ? (item.publishedAt | date: 'medium') : '—' }}</td>
+        <td class="actions-col">
+          <button type="button" class="btn-link" (click)="edit.emit(item)">Edit</button>
+          <button type="button" class="btn-link danger" (click)="onDelete(item)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #emptyState>
+    <p *ngIf="!loading" class="empty-message">No content items match the current filters.</p>
+  </ng-template>
+</div>

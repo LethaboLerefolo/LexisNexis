@@ -1,0 +1,81 @@
+<form class="item-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="form-header">
+    <span class="form-header__badge" [class.form-header__badge--edit]="isEditMode">
+      {{ isEditMode ? 'Editing' : 'New' }}
+    </span>
+    <h2>{{ isEditMode ? 'Edit Content Item' : 'Create Content Item' }}</h2>
+  </div>
+
+  <div class="form-row">
+    <div class="form-field">
+      <label for="externalId">External ID *</label>
+      <input id="externalId" type="text" formControlName="externalId" placeholder="e.g. ext-042" />
+      <small
+        class="error"
+        *ngIf="form.controls.externalId.invalid && form.controls.externalId.touched"
+      >
+        External ID is required.
+      </small>
+    </div>
+
+    <div class="form-field">
+      <label for="title">Title *</label>
+      <input id="title" type="text" formControlName="title" placeholder="e.g. Understanding GDPR Compliance" />
+      <small class="error" *ngIf="form.controls.title.invalid && form.controls.title.touched">
+        Title is required.
+      </small>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-field">
+      <label for="language">Language *</label>
+      <select id="language" formControlName="language">
+        <option value="" disabled>Select a language</option>
+        <option *ngFor="let lang of languages" [value]="lang">{{ lang | uppercase }}</option>
+      </select>
+      <small class="error" *ngIf="form.controls.language.invalid && form.controls.language.touched">
+        Language must be one of: {{ languages.join(', ') }}.
+      </small>
+    </div>
+
+    <div class="form-field">
+      <label for="status">Status *</label>
+      <select id="status" formControlName="status">
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-field">
+      <label for="tags">Tags (comma-separated)</label>
+      <input id="tags" type="text" formControlName="tags" placeholder="e.g. gdpr, compliance" />
+    </div>
+
+    <div class="form-field">
+      <label for="publishedAt">Published At</label>
+      <input id="publishedAt" type="datetime-local" formControlName="publishedAt" />
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label for="body">Body</label>
+    <textarea id="body" rows="4" formControlName="body" placeholder="Content body…"></textarea>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn-primary" [disabled]="submitting">
+      {{ submitting ? 'Saving…' : (isEditMode ? 'Save Changes' : 'Create Item') }}
+    </button>
+    <button
+      *ngIf="isEditMode"
+      type="button"
+      class="btn-secondary"
+      (click)="onCancel()"
+      [disabled]="submitting"
+    >
+      Cancel
+    </button>
+  </div>
+</form>

@@ -1,0 +1,27 @@
+<div class="filter-bar">
+  <div class="filter-field">
+    <label for="language-filter">Language</label>
+    <select
+      id="language-filter"
+      [ngModel]="language"
+      (ngModelChange)="onLanguageChange($event)"
+    >
+      <option value="">All languages</option>
+      <option *ngFor="let lang of languages" [value]="lang">{{ lang | uppercase }}</option>
+    </select>
+  </div>
+
+  <div class="filter-field">
+    <label for="status-filter">Status</label>
+    <select
+      id="status-filter"
+      [ngModel]="status"
+      (ngModelChange)="onStatusChange($event)"
+    >
+      <option value="">All statuses</option>
+      <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+    </select>
+  </div>
+
+  <button type="button" class="btn-secondary" (click)="clearFilters()">Clear filters</button>
+</div>

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CMM.Data/CMM.Data.csproj" Id="51f88f9b-8573-4ec8-8eed-937f9a806470" />
+  <Project Path="CMM.Services/CMM.Domain.csproj" Id="b4beada1-ac13-49ca-a1d3-cedd83dcc5ea" />
+  <Project Path="ContentMetadataManager.Api.Tests/CMM.Tests.csproj" />
+  <Project Path="ContentMetadataManager.Api/ContentMetadataManager.Api.csproj" />
+</Solution>

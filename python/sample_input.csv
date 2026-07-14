@@ -1,0 +1,16 @@
+external_id,title,lang,tags,status,published_date,content
+ext-001,Understanding GDPR Compliance,en,"gdpr;compliance;privacy",published,2026-01-15,An overview of GDPR compliance requirements for legal teams.
+ext-002,Introduction aux contrats commerciaux,fr,"contrats;commercial",published,2026-02-01,Une introduction aux principes fondamentaux des contrats commerciaux.
+ext-003,Employment Law Updates 2026,en,"employment;law",,,Working draft summarizing upcoming employment law changes.
+ext-004,Ancienne politique de confidentialite,fr,"confidentialite;archive",archived,2025-06-10,Ancienne version de la politique de confidentialite.
+ext-005,Intellectual Property Basics,en,"ip;trademarks;patents",,,A beginner-friendly guide to intellectual property fundamentals.
+ext-006,Data Retention Policy Guide,en,"data;retention",published,2026-03-05,Guidance on how long legal documents should be retained.
+ext-002,Introduction aux contrats commerciaux (v2),fr,"contrats;commercial;v2",published,2026-04-12,Version mise a jour de l'introduction aux contrats commerciaux.
+ext-007,Guide de conformite RGPD,fr,"rgpd;conformite",PUBLISHED,2026-01-20,Guide pratique de conformite RGPD pour les equipes juridiques.
+ext-008,Trademark Registration Process,en,"ip;trademarks",draft,,Step-by-step overview of the trademark registration process.
+ext-009,,en,"untitled",draft,,This record is missing a title and should be handled gracefully.
+ext-010,Contract Termination Clauses,en,"contracts;termination",published,2026-05-02,An analysis of common contract termination clauses.
+ext-011,Litigation Risk Assessment,en,"litigation;risk",archived,2024-11-30,A retrospective assessment of litigation risk factors.
+ext-012,Politique de retention des donnees,fr,"donnees;retention",,,Politique interne de retention des donnees juridiques.
+ext-013,Non-Disclosure Agreement Template,en,"nda;templates",draft,,A reusable NDA template for client engagements.
+ext-001,Understanding GDPR Compliance,en,"gdpr;compliance;privacy;updated",published,2026-06-01,Updated overview of GDPR compliance requirements.

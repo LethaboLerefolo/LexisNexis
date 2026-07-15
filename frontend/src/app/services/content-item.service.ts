@@ -11,11 +11,6 @@ import {
   UpdateContentItemRequest
 } from '../models/content-item.model';
 
-/**
- * Typed HTTP client wrapper for the Content Items API.
- * Kept as a thin service so components stay focused on presentation/state,
- * and so the API surface is easy to mock in unit tests.
- */
 @Injectable({ providedIn: 'root' })
 export class ContentItemService {
   private readonly baseUrl = `${environment.apiBaseUrl}/content-items`;

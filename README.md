@@ -109,3 +109,7 @@ curl -X POST "http://localhost:5099/api/content-items" \
   -H "Content-Type: application/json" \
   -d '{"externalId":"ext-100","title":"New Article","language":"en","status":"draft","tags":["test"],"body":"Body text"}'
 ```
+
+## 4. Demo video 
+
+[Content Metadata Manager Demo](https://www.loom.com/share/373c2ad48c8244a591928063ac9092be)
